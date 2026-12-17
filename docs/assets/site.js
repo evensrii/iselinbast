@@ -31,7 +31,7 @@
     '<button class="nav next" type="button" aria-label="Neste">›</button><img alt=""><p></p><a class="more" hidden>Se flere</a>';
   document.body.appendChild(lb);
   let group = [], at = 0;
-  const links = root => [...root.querySelectorAll('figure > a[href^="/img/"], figure > a[href*=".jpg"]')];
+  const links = root => [...root.querySelectorAll('figure > a[href^="/iselinbast/img/"], figure > a[href*=".jpg"]')];
   function show(i) {
     at = (i + group.length) % group.length;
     const a = group[at], fig = a.closest('figure'), cap = fig.querySelector('figcaption');

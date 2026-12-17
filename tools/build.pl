@@ -3,6 +3,7 @@
 #
 #   perl tools/build.pl            -> builds into docs/
 #   perl tools/build.pl site       -> builds into site/
+#   perl tools/build.pl --base /iselinbast   -> builds into docs/ for https://evensrii.github.io/iselinbast/
 #
 # src/pages/**.html   one file per page: a header block ("key: value" lines), a line "---", then the HTML content.
 #                     The path decides the address: src/pages/kunstformer/maleri.html -> /kunstformer/maleri/
@@ -20,8 +21,14 @@ binmode STDOUT, ':utf8';
 
 my $ROOT = dirname(dirname(__FILE__)); $ROOT = '.' if $ROOT eq '';
 my $SRC  = "$ROOT/src";
+use Getopt::Long;
+# --base /iselinbast  builds the site for a sub-folder address such as https://evensrii.github.io/iselinbast/
+#                     (no CNAME, and search engines are asked not to index it)
+my $BASE = '';
+GetOptions('base=s' => \$BASE) or die "usage: perl tools/build.pl [--base /folder] [outdir]\n";
+$BASE =~ s{/+$}{}; $BASE = "/$BASE" if $BASE ne '' && $BASE !~ m{^/};
 my $OUT  = "$ROOT/" . ($ARGV[0] // 'docs');
-my $SITE = 'https://iselinbast.no';
+my $SITE = $BASE ? "https://evensrii.github.io$BASE" : 'https://iselinbast.no';
 
 # ---------------------------------------------------------------- read pages
 my @pages;
@@ -280,13 +287,31 @@ sub copy_tree {
 copy_tree("$SRC/assets", "$OUT/assets");
 copy_tree("$SRC/img", "$OUT/img");
 copy_tree("$SRC/media", "$OUT/media");
-copy("$SRC/CNAME", "$OUT/CNAME") if -f "$SRC/CNAME";
+if ($BASE) { unlink "$OUT/CNAME" } else { copy("$SRC/CNAME", "$OUT/CNAME") if -f "$SRC/CNAME" }
 write_file("$OUT/.nojekyll", '');
 write_file("$OUT/sitemap.xml", qq{<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n} .
   join('', map { "  <url><loc>$SITE$_->{path}</loc></url>\n" } sort { $a->{path} cmp $b->{path} } @pages) . "</urlset>\n");
 write_file("$OUT/robots.txt", "User-agent: *\nAllow: /\nSitemap: $SITE/sitemap.xml\n");
 write_file("$OUT/404.html", page_html(title => 'Fant ikke siden', path => '/404.html', layout => 'page', menu => '',
   main => '<div class="wrap page-head"><p class="eyebrow">404</p><h1>Fant ikke siden</h1><p class="lede">Siden finnes ikke, eller den har flyttet. Prøv menyen over, eller gå til <a href="/">forsiden</a>.</p></div>'));
+
+# ---------------------------------------------------------------- sub-folder build: prefix every site-relative address
+if ($BASE) {
+  find({ no_chdir => 1, wanted => sub {
+    return unless /\.(html|js|css|txt)$/;
+    my $f = $File::Find::name;
+    open my $i, '<:utf8', $f or die; my $c = do { local $/; <$i> }; close $i;
+    my $o = $c;
+    $c =~ s{\b(href|src|content|poster|data-page)="/(?!/)}{$1="$BASE/}g;
+    $c =~ s{url=/(?!/)}{url=$BASE/}g;
+    $c =~ s{url\(/(?!/)}{url($BASE/}g;
+    $c =~ s{(\b[ftp]|page):"/(?!/)}{$1:"$BASE/}g if $f =~ /artworks\.js$/;
+    $c =~ s{\[href\^="/img/"\]}{[href^="$BASE/img/"]}g;
+    $c =~ s{<meta charset="utf-8">}{<meta charset="utf-8">\n<meta name="robots" content="noindex">} if $f =~ /\.html$/ && $c !~ /name="robots"/;
+    $c =~ s{^Allow: /$}{Disallow: /}m if $f =~ /robots\.txt$/;
+    if ($c ne $o) { open my $w, '>:utf8', $f or die; print $w $c; close $w }
+  }}, $OUT);
+}
 
 printf "Built %d pages (%d exhibitions, %d art forms, %d artworks in the random gallery) into %s\n",
   scalar @pages, scalar @exhibitions, scalar @artforms, scalar @art, $OUT;
