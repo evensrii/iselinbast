@@ -29,3 +29,11 @@ Website for Iselin Bast, hosted on GitHub Pages.
 | CNAME | www  | evensrii.github.io    |
 
 Remove any other A, AAAA or CNAME records for `@` and `www`. Once DNS has updated, turn on **Enforce HTTPS** under Settings → Pages.
+
+## Local preview
+
+```
+powershell -ExecutionPolicy Bypass -File tools\serve.ps1
+```
+
+Then open http://localhost:8000. Pages are served the same way as on GitHub Pages, so links without `.html` work.
