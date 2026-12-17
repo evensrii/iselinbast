@@ -370,3 +370,7 @@ ul.cols { columns: 2 220px; column-gap: 40px; }
 .prose .lead { font-size: 1.22rem; line-height: 1.6; color: var(--ink); }
 .topbar .brand { flex-shrink: 0; white-space: nowrap; }
 @media (max-width: 1120px) { .topbar .menu > li > a { padding: 12px 0; } }
+/* "Til forsiden" button, top right on every sub-page, just below the menu */
+.home-bar { position: relative; height: 0; }
+.home-btn { position: absolute; top: 22px; right: 28px; z-index: 2; padding: 9px 16px; font-size: .68rem; background: var(--paper); }
+@media (max-width: 560px) { .home-btn { top: 16px; right: 18px; padding: 8px 12px; } }

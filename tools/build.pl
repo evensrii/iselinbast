@@ -125,7 +125,7 @@ sub page_html {
 <body class="layout-$a{layout}">
 @{[ header_html($a{menu}) ]}
 <main>
-$a{main}
+@{[ ($a{path} // q{/}) eq q{/} ? q{} : qq{<div class="wrap home-bar"><a class="btn home-btn" href="/">← Til forsiden</a></div>\n} ]}$a{main}
 </main>
 $FOOTER
 $extra<script src="/assets/site.js" defer></script>
