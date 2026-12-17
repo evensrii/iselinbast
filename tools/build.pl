@@ -158,7 +158,7 @@ sub ex_item {
 sub first_image { my $b = shift // ''; return $b =~ m{<a href="(/img/[^"]+)"} ? $1 : undef }
 
 # ---------------------------------------------------------------- build
-remove_tree($_) for grep { -e } map { "$OUT/$_" } qw(assets img media om-kunstneren kunstformer utstillinger elever chrix-dahl cv);
+remove_tree($_) for grep { -e } map { "$OUT/$_" } qw(assets img media om-kunstneren kunstformer utstillinger elever chrix-dahl cv annet);
 make_path($OUT);
 
 for my $p (@pages) {
