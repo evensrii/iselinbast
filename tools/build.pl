@@ -82,7 +82,7 @@ sub header_html {
   } @MENU;
   return <<"HTML";
 <header class="topbar"><div class="wrap">
-  <a class="brand" href="/"><span class="brand-name">Iselin Bast</span><span class="brand-sub">Maler · tegner · grafiker</span></a>
+  <a class="brand" href="/"><span class="brand-name">Iselin Bast</span><span class="brand-sub">Tegner · grafiker · maler</span></a>
   <button class="menu-toggle" type="button" aria-expanded="false">Meny</button>
   <nav aria-label="Hovedmeny"><ul class="menu">$nav</ul></nav>
 </div></header>
@@ -91,7 +91,7 @@ HTML
 
 my $FOOTER = <<'HTML';
 <footer class="footer"><div class="wrap">
-  <div><a class="brand" href="/"><span class="brand-name">Iselin Bast</span><span class="brand-sub">Maler · tegner · grafiker</span></a>
+  <div><a class="brand" href="/"><span class="brand-name">Iselin Bast</span><span class="brand-sub">Tegner · grafiker · maler</span></a>
     <p style="margin-top:18px;max-width:26em">Atelier, utstillingslokale og bolig i Fuglevik utenfor Stavern.</p></div>
   <div><h4>Kontakt</h4><p><a href="mailto:iselinbast@gmail.com">iselinbast@gmail.com</a></p><p><a href="tel:+4792091509">+47 920 91 509</a></p></div>
   <div><h4>Snarveier</h4><p><a href="/utstillinger/">Utstillinger</a></p><p><a href="/kunstformer/">Kunstformer</a></p><p><a href="/cv/">CV</a></p></div>
