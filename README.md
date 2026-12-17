@@ -67,23 +67,15 @@ perl tools/build.pl
 
 The build also writes redirects from the old One.com addresses (such as `/21658444/441247425`) to the new pages, plus `sitemap.xml`, `robots.txt` and `404.html`.
 
-## Temporary address, and switching to iselinbast.no
+## Domain
 
-Until the domain is connected, the site is published at https://evensrii.github.io/iselinbast/. It is built with
+The site is published at https://iselinbast.no, with HTTPS enforced. `www.iselinbast.no` and the old address https://evensrii.github.io/iselinbast/ redirect there.
 
-```
-perl tools/build.pl --base /iselinbast
-```
+Always publish with `perl tools/build.pl` (no options). It writes `docs/CNAME`, which keeps the domain connected.
 
-This prefixes every address with `/iselinbast`, leaves out the `CNAME` file and asks search engines not to index the temporary address.
+`perl tools/build.pl --base /iselinbast` builds the site for the sub-folder address https://evensrii.github.io/iselinbast/ instead (no `CNAME`, and search engines are asked not to index it). It was used before the domain was connected, and should only be used again if the domain is removed under Settings → Pages.
 
-To switch to iselinbast.no:
-
-1. Set up the DNS records below at Uniweb.
-2. Build without `--base` (`perl tools/build.pl`). This writes `docs/CNAME` again. Commit and push.
-3. On GitHub, under Settings → Pages, enter `iselinbast.no` as the custom domain. Once the check passes, turn on **Enforce HTTPS**. The github.io address then redirects to iselinbast.no by itself.
-
-## DNS for iselinbast.no (at Uniweb)
+## DNS for iselinbast.no (managed at Uniweb)
 
 | Type  | Name | Value                 |
 |-------|------|-----------------------|
