@@ -1,8 +1,8 @@
-# Local preview of the website in docs/, served the way GitHub Pages serves it.
-# Usage:  powershell -ExecutionPolicy Bypass -File tools\serve.ps1   then open http://localhost:8000
-param([int]$Port = 8000)
+# Local preview of a site folder (default docs/), served the way GitHub Pages serves it.
+# Usage:  powershell -ExecutionPolicy Bypass -File tools\serve.ps1 [-Root redesign] [-Port 8001]   then open http://localhost:8000
+param([int]$Port = 8000, [string]$Root = "docs")
 
-$root = (Resolve-Path (Join-Path $PSScriptRoot '..\docs')).Path
+$root = (Resolve-Path (Join-Path (Join-Path $PSScriptRoot "..") $Root)).Path
 $types = @{
   '.html'='text/html; charset=utf-8'; '.css'='text/css'; '.js'='application/javascript'
   '.json'='application/json'; '.xml'='application/xml'; '.svg'='image/svg+xml'

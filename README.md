@@ -4,15 +4,68 @@ Website for Iselin Bast, hosted on GitHub Pages.
 
 ## Folders
 
-- `docs/`: the live website. GitHub Pages publishes this folder from the `main` branch.
-- `old_website/`: an untouched copy of the site as downloaded from One.com. It is kept as a backup and is not published.
+- `src/`: the source of the website. Edit the site here.
+  - `src/pages/`: one file per page. The file's path sets its address: `src/pages/kunstformer/maleri.html` becomes `/kunstformer/maleri/`.
+  - `src/img/`: images. Each image has a large version (`NN.jpg`, at most 1600 px) and a thumbnail (`t/NN.jpg`, 640 px).
+  - `src/assets/`: style sheet, script and favicon. `src/media/`: videos.
+- `tools/build.pl`: builds the website from `src/` into `docs/`.
+- `docs/`: the built website. GitHub Pages publishes this folder from the `main` branch. Do not edit it by hand: the next build overwrites it.
+- `old_website/`: an untouched copy of the old site as downloaded from One.com. It is kept as a backup and is not published.
 
-## Changes from the One.com export
+## Editing a page
 
-- **Images:** the export loaded resized images from One.com's image CDN (`impro.usercontent.one`). Those images are now downloaded into `docs/onewebmedia/cdn/`, so the site no longer depends on One.com.
-- **Domain:** canonical links, social-media tags and the sitemap point to `https://iselinbast.no`. Internal links are root-relative.
-- **Removed:** server-only files that GitHub Pages cannot run: `.htaccess`, `sendmail.php` and `WebResource.axd`. The contact form will therefore not send messages.
-- **Added:** `CNAME` for the custom domain, and `.nojekyll` so the files are served exactly as they are.
+Each file in `src/pages/` starts with a header of `key: value` lines, then a line with `---`, then the page's HTML:
+
+```
+title: Til Jorden
+menu: Utstillinger
+layout: exhibition
+group: own
+year: 2024
+start: 2024-06-01
+venue: Galleri Vera
+place: Drøbak
+dates: 1. – 30. juni 2024
+poster: /img/utstillinger-til-jorden-2024/01.jpg
+---
+<div class="prose">
+<p>Tekst om utstillingen …</p>
+</div>
+<div class="gallery">
+  <figure><a href="/img/utstillinger-til-jorden-2024/02.jpg"><img src="/img/utstillinger-til-jorden-2024/t/02.jpg" alt="Tittel" loading="lazy"></a><figcaption>Tittel</figcaption></figure>
+</div>
+```
+
+The header keys are listed at the top of `tools/build.pl`. Some of them:
+
+- **New exhibition:** add a file in `src/pages/utstillinger/` with `layout: exhibition`. Use `group: own` for Iselin's own exhibitions and `group: other` for "Andre utstillinger". The `start` date sets the order. The four newest exhibitions appear on the front page and in the menu by themselves.
+- **Art-form pages** (`layout: artform`): every image on them can show up in the random "Smakebiter" gallery on the front page. Add `data-no-random` to a `<figure>` to keep an image out. `cover:` picks the image shown on the Kunstformer overview.
+
+## Adding images
+
+`tools/resize.ps1` makes the large image and the thumbnail. It reads a list of tab-separated lines (source file, output name):
+
+```
+powershell -ExecutionPolicy Bypass -File tools\resize.ps1 -List list.tsv -OutDir src\img -MaxSize 1600
+powershell -ExecutionPolicy Bypass -File tools\resize.ps1 -List thumbs.tsv -OutDir src\img -MaxSize 640
+```
+
+## Building and previewing
+
+```
+perl tools/build.pl site
+powershell -ExecutionPolicy Bypass -File tools\serve.ps1 -Root site -Port 8002
+```
+
+Then open http://localhost:8002. The preview server resolves addresses the same way GitHub Pages does. `site/` is ignored by git.
+
+To publish, build into `docs/`, then commit and push:
+
+```
+perl tools/build.pl
+```
+
+The build also writes redirects from the old One.com addresses (such as `/21658444/441247425`) to the new pages, plus `sitemap.xml`, `robots.txt` and `404.html`.
 
 ## DNS for iselinbast.no (at Uniweb)
 
@@ -29,11 +82,3 @@ Website for Iselin Bast, hosted on GitHub Pages.
 | CNAME | www  | evensrii.github.io    |
 
 Remove any other A, AAAA or CNAME records for `@` and `www`. Once DNS has updated, turn on **Enforce HTTPS** under Settings → Pages.
-
-## Local preview
-
-```
-powershell -ExecutionPolicy Bypass -File tools\serve.ps1
-```
-
-Then open http://localhost:8000. Pages are served the same way as on GitHub Pages, so links without `.html` work.
