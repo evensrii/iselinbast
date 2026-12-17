@@ -58,12 +58,12 @@ my @other = grep { ($_->{group} // '') eq 'other' } @exhibitions;
 # ---------------------------------------------------------------- menu
 my @MENU = (
   ['Om kunstneren', '/om-kunstneren/', [
-    ['Iselin Bast', '/om-kunstneren/'], ['Atelier', '/om-kunstneren/atelier/'], ['Havehuset', '/om-kunstneren/havehuset/'],
-    ['Svenner fyr', '/om-kunstneren/svenner-fyr/'], ['Videoer', '/om-kunstneren/videoer/'] ]],
+    ['Iselin Bast', '/om-kunstneren/'], ['Atelier', '/om-kunstneren/atelier/'], ['Havehuset', '/om-kunstneren/havehuset/'] ]],
   ['Kunstformer', '/kunstformer/', [ map { [$_->{title}, $_->{path}] } @artforms ]],
-  ['Utstillinger', '/utstillinger/', [ ['Alle utstillinger', '/utstillinger/'], (map { [ "$_->{title} – $_->{year}", $_->{path} ] } @own[0 .. 3]), ['Andre utstillinger', '/utstillinger/#andre'] ]],
+  ['Utstillinger', '/utstillinger/'],
   ['Iselins elever', '/elever/'],
   ['Chrix Dahl-katalog', '/chrix-dahl/'],
+  ['Annet', '/annet/', [ ['Svenner fyr', '/annet/svenner-fyr/'], ['Videoer', '/annet/videoer/'] ]],
   ['CV', '/cv/'],
 );
 
@@ -259,12 +259,12 @@ my %REDIRECT = (
   '21658446/440384008' => '/elever/', '21658447' => '/cv/', '21658448' => '/cv/',
   '21658449' => '/utstillinger/hermine-david-2004/', '21658449/index' => '/utstillinger/hermine-david-2004/',
   '21658449/21658472' => '/utstillinger/hermine-david-2004/',
-  '21658450' => '/chrix-dahl/', '21658451' => '/om-kunstneren/havehuset/', '21658453' => '/om-kunstneren/svenner-fyr/',
+  '21658450' => '/chrix-dahl/', '21658451' => '/om-kunstneren/havehuset/', '21658453' => '/annet/svenner-fyr/',
   '21658454' => '/kunstformer/litografier/', '21658455' => '/kunstformer/pastell/', '21658456' => '/kunstformer/dyptrykk/',
   '21658457' => '/kunstformer/litografier/', '21658459' => '/kunstformer/sukkerakvatint/', '21658460' => '/kunstformer/akvatint/',
   '21658461' => '/kunstformer/strektegning/',
-  '21658477' => '/om-kunstneren/videoer/', '21658477/index' => '/om-kunstneren/videoer/',
-  '21658477/21658478' => '/utstillinger/fuglevik-2015/', '21658477/21658479' => '/om-kunstneren/videoer/',
+  '21658477' => '/annet/videoer/', '21658477/index' => '/annet/videoer/',
+  '21658477/21658478' => '/utstillinger/fuglevik-2015/', '21658477/21658479' => '/annet/videoer/',
   '435626173' => '/', '435626173/21658458' => '/kunstformer/maleri/',
 );
 for my $old (sort keys %REDIRECT) {

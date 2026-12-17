@@ -38,7 +38,7 @@ poster: /img/utstillinger-til-jorden-2024/01.jpg
 
 The header keys are listed at the top of `tools/build.pl`. Some of them:
 
-- **New exhibition:** add a file in `src/pages/utstillinger/` with `layout: exhibition`. Use `group: own` for Iselin's own exhibitions and `group: other` for "Andre utstillinger". The `start` date sets the order. The four newest exhibitions appear on the front page and in the menu by themselves.
+- **New exhibition:** add a file in `src/pages/utstillinger/` with `layout: exhibition`. Use `group: own` for Iselin's own exhibitions and `group: other` for "Andre utstillinger". The `start` date sets the order. The four newest exhibitions appear on the front page by themselves.
 - **Art-form pages** (`layout: artform`): every image on them can show up in the random "Smakebiter" gallery on the front page. Add `data-no-random` to a `<figure>` to keep an image out. `cover:` picks the image shown on the Kunstformer overview.
 
 ## Adding images
