@@ -25,10 +25,12 @@
   }
 
   // ---------- Lightbox for every gallery image ----------
+  const FR = document.documentElement.lang === "fr";
+  const L = FR ? { close: "Fermer", prev: "Précédent", next: "Suivant", more: "Voir plus : " } : { close: "Lukk", prev: "Forrige", next: "Neste", more: "Se flere: " };
   const lb = document.createElement('div');
   lb.className = 'lightbox';
-  lb.innerHTML = '<button class="close" type="button" aria-label="Lukk">×</button><button class="nav prev" type="button" aria-label="Forrige">‹</button>' +
-    '<button class="nav next" type="button" aria-label="Neste">›</button><img alt=""><p></p><a class="more" hidden>Se flere</a>';
+  lb.innerHTML = '<button class="close" type="button" aria-label="' + L.close + '">×</button><button class="nav prev" type="button" aria-label="' + L.prev + '">‹</button>' +
+    '<button class="nav next" type="button" aria-label="' + L.next + '">›</button><img alt=""><p></p><a class="more" hidden></a>';
   document.body.appendChild(lb);
   let group = [], at = 0;
   const links = root => [...root.querySelectorAll('figure > a[href^="/img/"], figure > a[href*=".jpg"]')];
@@ -40,7 +42,7 @@
     lb.querySelector('img').alt = a.querySelector('img') ? a.querySelector('img').alt : '';
     lb.querySelector('p').textContent = cap ? [kind, cap.textContent.slice(kind.length)].filter(Boolean).join(' · ') : '';
     const more = lb.querySelector('.more');
-    if (a.dataset.page) { more.hidden = false; more.href = a.dataset.page; more.textContent = 'Se flere: ' + (a.dataset.kind || ''); } else more.hidden = true;
+    if (a.dataset.page) { more.hidden = false; more.href = a.dataset.page; more.textContent = L.more + (a.dataset.kind || ''); } else more.hidden = true;
     lb.querySelectorAll('.nav').forEach(b => { b.hidden = group.length < 2; });
   }
   document.addEventListener('click', e => {

@@ -41,6 +41,21 @@ The header keys are listed at the top of `tools/build.pl`. Some of them:
 - **New exhibition:** add a file in `src/pages/utstillinger/` with `layout: exhibition`. Use `group: own` for Iselin's own exhibitions and `group: other` for "Andre utstillinger". The `start` date sets the order. The four newest exhibitions appear on the front page by themselves.
 - **Art-form pages** (`layout: artform`): every image on them can show up in the random "Smakebiter" gallery on the front page. Add `data-no-random` to a `<figure>` to keep an image out. `cover:` picks the image shown on the Kunstformer overview.
 
+## French version
+
+The build makes every page twice: in Norwegian at its usual address and in French under `/fr/` (`/kunstformer/maleri/` becomes `/fr/kunstformer/maleri/`). The NO/FR button in the top bar and the link in the footer switch between them. Write pages in Norwegian only; the French text comes from `src/i18n/fr.txt`, which pairs each Norwegian text with its French translation:
+
+```
+no: Tidligere utstillinger
+fr: Expositions passées
+```
+
+- A text is matched whole: a paragraph, list item, heading, caption or image `alt`, or a header field such as `title`, `venue` or `dates`. If you change a Norwegian text, change its `no:` line too, or the French page shows the Norwegian text.
+- `fr: =` keeps the Norwegian text unchanged (names and exhibition titles).
+- After adding or changing pages, run `perl tools/build.pl --extract site`. The build then reports how many texts lack a translation and adds them to the end of `fr.txt` with an empty `fr:` line to fill in.
+- Links in a translation keep their Norwegian address (`href="/cv/"`); the build points them to the French page.
+- The lightbox labels are in `src/assets/site.js`.
+
 ## Adding images
 
 `tools/resize.ps1` makes the large image and the thumbnail. It reads a list of tab-separated lines (source file, output name):
