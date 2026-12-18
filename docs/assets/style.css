@@ -118,7 +118,8 @@ h3 { font-size: 1.45rem; }
 .main-side .wrap { max-width: 1060px; }
 
 /* ---------- Hero (variant 1) ---------- */
-.hero-split { padding: 70px 0 84px; }
+.hero-split { padding: 70px 0 28px; }
+.hero-split + .section { padding-top: 44px; }
 .hero-split .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 64px; align-items: center; }
 .hero-split .actions { display: flex; gap: 14px; margin-top: 30px; flex-wrap: wrap; }
 .portrait { position: relative; }
